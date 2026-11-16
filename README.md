@@ -1,132 +1,278 @@
-# AnimalShelter
+# \# Animal Shelter
 
+# 
 
+# \## Selected Requirements
 
-6 selected requirements IDS
+# 
 
-Two patterns plan to use
+# | ID | Requirement |
 
-design pattern each addresses
+# |----|------------|
 
-planned participating classes
+# | R1.1 | Start with at least five animals and track an ID, species, age, and health status. |
 
-one scenario in which the patterns will work together
+# | R1.3 | Track and update an animal status such as intake, available, pending, adopted, or another clearly documented lifecycle. |
 
+# | R2.1 | Define at least two staff roles with different responsibilities. |
 
+# | R2.2 | Give staff members a capacity and assign them to animals or tasks without exceeding it. |
 
-| ID |      REQUIREMENT      |
+# | R3.1 | Represent adopter preferences using at least two characteristics such as species, size, age range, or temperament. |
 
-|----|-----------------------|
+# | R3.2 | Match an adopter to an eligible animal and update the relevant adoption state. |
 
-| R1.1 | Start with at least five animals and track an ID, species, age and health status. |
+# | R4.1 | Perform basic care actions such as feeding, cleaning, exercise, or socialization. |
 
-| R1.3 | Track and update an animal status such as intake, available, pending, adopted, or another clearly documented lifecycle. |
+# | R4.2 | Schedule and perform a medical action such as an intake exam, treatment, or vaccination. |
 
-| R2.1 | Define at least two staff roles with different responsibilities. |
+# 
 
-| R2.2 | Give staff members a capacity and assign them to animals or tasks without exceeding it. |
+# \---
 
-| R3.1 | Represent adopter preferences using at least two characteristics such as species, size, age range, or temperament. |
+# 
 
-| R3.2 | Match an adopter to an eligible animal and update the relevant adoption state. |
+# \# Design Patterns
 
-| R4.1 | Perform basic care actions such as feeding, cleaning, exercise, or socialization. |
+# 
 
-| R4.2 | Schedule and perform a medical action such as an intake exam, treatment, or vaccination. |
+# \## Pattern 1: Observer
 
+# 
 
+# \### Justification
 
+# 
 
+# Many parts of the system need to react when an animal's status changes. The Observer design pattern is a behavioral pattern that creates a one-to-many relationship between a subject (`Animal`) and its observers. When the subject's state changes, all registered observers are automatically notified and updated.
 
-Two Patterns to be used:
+# 
 
+# Examples of state changes include:
 
+# 
 
-Pattern 1: Observer
+# \- An animal is adopted.
 
-Justification: 
-Many parts of the system need to react when the animal's status changes. The Observer Design pattern is a behavioral pattern that creates a one-to-many relationship between the subject (animal) and many multiple observers. When the subject's state changes all the observers will be notified and updated. 
-Some examples of the subject's state changing is when an animal is adopted, medical treatment is completed or an animal becomes available. When the subject goes through these state changes, the observers (observing classes) will need to update. The shelter records will update, staff will be notified on state changes and adoption status need to update and change.
+# \- A medical treatment is completed.
 
-This Design pattern will coordinate with the following IDs:
+# \- An animal becomes available for adoption.
 
-* R1.3
-* R3.2
-* R4.2 
+# 
 
+# When these events occur, multiple parts of the system must respond. Shelter records need to be updated, staff members need to be notified, and adoption information must be updated. The Observer pattern allows these updates to occur automatically without tightly coupling the classes together.
 
+# 
 
-Pattern 2: Facade
+# \### Requirements Supported
 
-Justification:
+# 
 
-The Facade design pattern is meant to tidy up the interface to a number of related objects that have often been developed incrementally.
+# \- R1.3
 
-The animal shelter system will consist of independent subsystems, Animal Management, Staff Management, Adoption Management, Care Management and Medical Management. Implementing a ShelterFacade design pattern will provide a simplified system interface with single entry point to coordinate with these subsystems. The user can interact with the facade rather than communicating with each subsystem directly, relieving the overall design from having the complexity of the subsystems in the client code. 
+# \- R3.2
 
-This Design pattern will coordinate with the following IDs:
+# \- R4.2
 
-* R1.1
-* R1.3
-* R2.1
-* R2.2
-* R3.1
-* R3.2
-* R4.1
-* R4.2
+# 
 
+# \---
 
+# 
 
+# \## Pattern 2: Facade
 
+# 
 
-Planned participating classes:
+# \### Justification
 
+# 
 
+# The Facade design pattern provides a simplified interface to a group of related subsystems. It hides the complexity of the underlying system and provides a single entry point for client code.
 
-Animal (This will initialize the animal object)
+# 
 
-Adopter (This will initialize the adopter object)
+# The Animal Shelter system will consist of several independent subsystems:
 
-Staff (This will initialize the Staff member object)
+# 
 
+# \- Animal Management
 
+# \- Staff Management
 
-AnimalManagement (This will be used in observer and facade design patterns, actions in relationship to the animal object)
+# \- Adoption Management
 
-StaffNotification (This is an observing class that notifies staff about information on the animal)
+# \- Care Management
 
-StaffManagement (This is to manage the staff, their capacity of tasks, and actions)
+# \- Medical Management
 
-AdoptionStatistics (This class will manage the statistics of animals all available adoptable animals)
+# 
 
-AdoptionMatch (This class will handle the logics for client matching to an animal as specified by requirements)
+# Implementing a `ShelterFacade` class will allow users to interact with a single interface instead of communicating with each subsystem directly. This reduces coupling between components and keeps the client code simpler and easier to maintain.
 
-CareScheduling (This class will manage scheduling care of the animals as defined in the requirements)
+# 
 
-MedicalScheduling (This class will manage scheduling medical care of the animals)
+# \### Requirements Supported
 
+# 
 
+# \- R1.1
 
-One scenario in which the patterns will work together:
+# \- R1.3
 
-Scenario: An Adopter Successfully Adopts an Animal
+# \- R2.1
 
-* The user is matched with an appropriate animal
-* The user selects an animal for adoption
-* The main will call for the shelterFacade to process the adoption taking two parameters, Adopter adopter and Animal animal. Adopter and Animal are both object classes
+# \- R2.2
 
-The Facade design pattern will check the animal is available, adoption requirements are met, update the animal's status from available to adopted, update the shelter records and remove the animal from the adoption list. 
+# \- R3.1
 
-Once the animal's status has changed, the Observer pattern will take over. The animal object will notify all registered observers to alert shelter staff (through StaffNotification), update adoption metrics (AdoptionStatistics) and close any pending medical tasks for that animal (MedicalScheduling). 
+# \- R3.2
 
+# \- R4.1
 
+# \- R4.2
 
+# 
 
+# \---
 
-Class Diagram:
-!\[Class Diagram] (classDiagram.png)
+# 
 
+# \# Planned Participating Classes
 
+# 
 
+# \## Core Objects
 
+# 
+
+# \### Animal
+
+# Initializes and stores information about an animal, including ID, species, age, health status, and adoption status.
+
+# 
+
+# \### Adopter
+
+# Initializes and stores information about an adopter and their adoption preferences.
+
+# 
+
+# \### Staff
+
+# Initializes and stores information about shelter staff members, including their role and task capacity.
+
+# 
+
+# \## Management and Observer Classes
+
+# 
+
+# \### AnimalManagement
+
+# Manages animal records and animal-related actions. Participates in both the Observer and Facade patterns.
+
+# 
+
+# \### StaffNotification
+
+# Observer class responsible for notifying staff of important animal status changes.
+
+# 
+
+# \### StaffManagement
+
+# Manages staff assignments, capacities, and responsibilities.
+
+# 
+
+# \### AdoptionStatistics
+
+# Observer class responsible for tracking and updating adoption-related statistics.
+
+# 
+
+# \### AdoptionMatch
+
+# Handles matching adopters to eligible animals based on adopter preferences.
+
+# 
+
+# \### CareScheduling
+
+# Schedules and manages animal care activities such as feeding, exercise, and cleaning.
+
+# 
+
+# \### MedicalScheduling
+
+# Schedules and manages medical care activities such as exams, treatments, and vaccinations.
+
+# 
+
+# \---
+
+# 
+
+# \# Pattern Interaction Scenario
+
+# 
+
+# \## Scenario: An Adopter Successfully Adopts an Animal
+
+# 
+
+# 1\. An adopter is matched with an appropriate animal.
+
+# 2\. The adopter selects the animal for adoption.
+
+# 3\. `Main` calls:
+
+# 
+
+# ```java
+
+# shelterFacade.processAdoption(adopter, animal);
+
+# ```
+
+# 
+
+# 4\. The Facade pattern coordinates the adoption process by:
+
+# &#x20;  - Verifying the animal is available.
+
+# &#x20;  - Confirming adoption requirements are met.
+
+# &#x20;  - Updating the animal's status from \*\*AVAILABLE\*\* to \*\*ADOPTED\*\*.
+
+# &#x20;  - Updating shelter records.
+
+# &#x20;  - Removing the animal from the available adoption list.
+
+# 
+
+# 5\. Once the animal's status changes, the Observer pattern takes over:
+
+# &#x20;  - `StaffNotification` alerts shelter staff.
+
+# &#x20;  - `AdoptionStatistics` updates adoption metrics.
+
+# &#x20;  - `MedicalScheduling` closes any pending medical tasks associated with the animal.
+
+# 
+
+# This scenario demonstrates how the Facade pattern simplifies a complex adoption workflow while the Observer pattern automatically updates all interested components after an important state change.
+
+# 
+
+# \---
+
+# 
+
+# \# Class Diagram
+
+# 
+
+# !\[Class Diagram](classDiagram.png)
 
