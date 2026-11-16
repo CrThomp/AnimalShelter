@@ -114,7 +114,7 @@ Once the animal's status has changed, the Observer pattern will take over. The a
 Class Diagram:
 
 
-\[!\[Class Diagram](https://github.com/CrThomp/AnimalShelter/blob/DelA/classDiagram.png?raw=true)](https://github.com/CrThomp/AnimalShelter/blob/DelA/classDiagram.png?raw=true)
+!\[Class Diagram](https://github.com/CrThomp/AnimalShelter/blob/DelA/classDiagram.png?raw=true)
 
 
 
