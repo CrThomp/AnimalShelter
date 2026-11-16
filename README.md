@@ -6,9 +6,9 @@
 
 # 
 
-# | ID | Requirement |
+# | ID   | Requirement |
 
-# |----|------------|
+# |------|------------|
 
 # | R1.1 | Start with at least five animals and track an ID, species, age, and health status. |
 
@@ -25,8 +25,6 @@
 # | R4.1 | Perform basic care actions such as feeding, cleaning, exercise, or socialization. |
 
 # | R4.2 | Schedule and perform a medical action such as an intake exam, treatment, or vaccination. |
-
-# 
 
 # \---
 
