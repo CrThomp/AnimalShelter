@@ -18,22 +18,28 @@ public class Animal {
     private String species;
     private int age;
     private String healthStatus;
-    private String animalStatus;
-
+    private String name;
+    private List<AnimalObserver> observers = new ArrayList<>();
+    enum AnimalStatus {
+        INTAKE, AVAILABLE, PENDING, ADOPTED
+    }
+    private AnimalStatus animalStatus;
     /**
      * Constructor to initiate animal
      * @param id
      * @param species
      * @param age
      * @param healthStatus
-     * @param animalStatus
+     * @param status
+     * @param name
      */
-    public Animal(int id, String species, int age, String healthStatus, String animalStatus){
+    public Animal(int id, String species, int age, String healthStatus, AnimalStatus status, String name){
         this.id = id;
         this.species = species;
         this.age = age;
         this.healthStatus = healthStatus;
         this.animalStatus = animalStatus;
+        this.name = name;
     }
 
     /**
@@ -52,9 +58,10 @@ public class Animal {
     public String getHealthStatus(){
         return healthStatus;
     }
-    public String getAnimalStatus(){
+    public AnimalStatus getAnimalStatus(){
         return  animalStatus;
     }
+    public String getName(){ return name; }
     /**
      * Setters to set variables
      * @param id
@@ -72,7 +79,22 @@ public class Animal {
     public void setHealthStatus(String healthStatus){
         this.healthStatus = healthStatus;
     }
-    public void setAnimalStatus(String animalStatus){
+    public void setAnimalStatus(AnimalStatus animalStatus){
         this.animalStatus = animalStatus;
+    }
+    public void addObserver(AnimalObserver observer){
+        observers.add(observer);
+    }
+    public void removeObserver(AnimalObserver observer){
+        observers.remove(observer);
+    }
+    private void notifyObservers(){
+        for(AnimalObserver observer : observers){
+            observer.update(this);
+        }
+    }
+    public void setStatus(AnimalStatus status){
+        this.animalStatus = status;
+        notifyObservers();
     }
 }
