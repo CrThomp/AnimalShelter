@@ -38,7 +38,7 @@ public class Animal {
         this.species = species;
         this.age = age;
         this.healthStatus = healthStatus;
-        this.animalStatus = animalStatus;
+        this.animalStatus = status;
         this.name = name;
     }
 
@@ -79,9 +79,7 @@ public class Animal {
     public void setHealthStatus(String healthStatus){
         this.healthStatus = healthStatus;
     }
-    public void setAnimalStatus(AnimalStatus animalStatus){
-        this.animalStatus = animalStatus;
-    }
+
     public void addObserver(AnimalObserver observer){
         observers.add(observer);
     }
@@ -93,7 +91,7 @@ public class Animal {
             observer.update(this);
         }
     }
-    public void setStatus(AnimalStatus status){
+    public void setAnimalStatus(AnimalStatus status){
         this.animalStatus = status;
         notifyObservers();
     }

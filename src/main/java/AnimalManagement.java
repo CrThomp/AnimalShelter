@@ -24,7 +24,7 @@ public class AnimalManagement {
     public void removeAnimal(Animal animal){
         animals.remove(animal);
     }
-    public int getAvaialableAnimalCount(){
+    public int getAvailableAnimalCount(){
         int count = 0;
         for(Animal animal : animals){
             if(animal.getAnimalStatus()

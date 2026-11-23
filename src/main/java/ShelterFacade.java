@@ -51,5 +51,4 @@ public class ShelterFacade {
         System.out.println("Available: " + animalManagement.getAvailableAnimalCount());
         System.out.println("Staff: " + staffManagement.getStaffCount());
     }
-
 }
