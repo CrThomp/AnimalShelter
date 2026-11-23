@@ -2,7 +2,7 @@ import java.util.Random;
 
 public class Main {
     public static void main(String[] args) {
-        Random random = new Random(seed);
+        //Random random = new Random(seed);
         System.out.printf("Animal Shelter Simulation");
 
         ShelterFacade shelter = buildShelter();
