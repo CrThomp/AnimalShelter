@@ -1,13 +1,20 @@
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-public class ObserverPatternTest {
-    Animal animal = new Animal(1, "Dog", 2,
-            "Healthy", Animal.AnimalStatus.AVAILABLE, "Fido");
-    Adopter adopter =  new Adopter("A", "John", "Dog",
-            2, 10);
+public class ObserverPatternTest{
+    private Animal animal;
+    private Adopter adopter;
+
+    @BeforeEach
+    void setup() {
+        animal = new Animal(1, "Dog", 2,
+                "Healthy", Animal.AnimalStatus.AVAILABLE, "Fido");
+        adopter = new Adopter("A", "John", "Dog",
+                2, 10);
+    }
 
     /**
      * This test will determine if the
@@ -32,6 +39,8 @@ public class ObserverPatternTest {
     void testMultipleObserversReceiveNotification(){
         AdoptionStatistics stat = new AdoptionStatistics();
         MedicalObserver medicalObserver = new MedicalObserver();
+        animal.addObserver(stat);
+        animal.addObserver(medicalObserver);
         animal.setAnimalStatus(Animal.AnimalStatus.ADOPTED);
         assertEquals(1, stat.getAdoptionCount());
 

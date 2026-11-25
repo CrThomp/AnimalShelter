@@ -28,7 +28,7 @@ public class ShelterFacadeTest {
 
         boolean result = shelter.adoptAnimal(adopter, animal);
         assertTrue(result);
-        assertEquals(Animal.AnimalStatus.AVAILABLE, animal.getAnimalStatus());
+        assertEquals(Animal.AnimalStatus.ADOPTED, animal.getAnimalStatus());
     }
 
     /**
@@ -38,7 +38,7 @@ public class ShelterFacadeTest {
     @Test
     void testEligibleAdoptionFails(){
         ShelterFacade shelter = createFacade();
-        Animal animal = new Animal(1, "Dog", 3, "Healthy",
+        Animal animal = new Animal(1, "Dog", 11, "Healthy",
                 Animal.AnimalStatus.AVAILABLE, "Fido");
         Adopter adopter = new Adopter("1", "John", "Dog", 1, 5);
         boolean result = shelter.adoptAnimal(adopter, animal);

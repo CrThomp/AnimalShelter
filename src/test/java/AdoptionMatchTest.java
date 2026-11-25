@@ -24,6 +24,8 @@ public class AdoptionMatchTest {
     @Test
     public void AdoptionMatchTest() {
         AdoptionMatch adoptionMatch = new AdoptionMatch();
+        boolean result = adoptionMatch.isEligible(adopter, animal);
+        assertTrue(result);
         assertTrue(adoptionMatch.isEligible(adopter, animal));
     }
 
@@ -35,7 +37,10 @@ public class AdoptionMatchTest {
     @Test
     void testNoAdoptionMatchSpecies() {
         AdoptionMatch adoptionMatch = new AdoptionMatch();
+        boolean result = adoptionMatch.isEligible(adopter, animal2);
+        assertFalse(result);
         assertFalse(adoptionMatch.isEligible(adopter, animal2));
+
     }
 
     /**
@@ -46,6 +51,8 @@ public class AdoptionMatchTest {
     @Test
     void testNoAdoptionMatchMinAge(){
         AdoptionMatch adoptionMatch = new AdoptionMatch();
+        boolean result =  adoptionMatch.isEligible(adopter, animal4);
+        assertFalse(result);
         assertFalse(adoptionMatch.isEligible(adopter, animal4));
     }
 
@@ -57,6 +64,8 @@ public class AdoptionMatchTest {
     @Test
     void testNoAdoptionMatchMaxAge(){
         AdoptionMatch adoptionMatch = new AdoptionMatch();
+        boolean result  =  adoptionMatch.isEligible(adopter, animal3);
+        assertFalse(result);
         assertFalse(adoptionMatch.isEligible(adopter, animal3));
     }
 
@@ -68,6 +77,10 @@ public class AdoptionMatchTest {
     @Test
     void testNoAdoptionMatchAnimalNotAvailable(){
         AdoptionMatch adoptionMatch = new AdoptionMatch();
-        assertFalse(adoptionMatch.isEligible(adopter, animal5));
+        Animal animal6 = new Animal(1, "Dog", 3, "Healthy",
+                Animal.AnimalStatus.INTAKE, "Buddy");
+        boolean result = adoptionMatch.isEligible(adopter, animal6);
+        assertFalse(result);
+        assertEquals(Animal.AnimalStatus.INTAKE, animal6.getAnimalStatus());
     }
 }
