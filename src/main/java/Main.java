@@ -6,14 +6,23 @@ public class Main {
         System.out.printf("Animal Shelter Simulation");
 
         ShelterFacade shelter = buildShelter();
-        for(int day = 1; day <= 7; day++){
-            System.out.println("\nDay " + day);
-            shelter.processDay();
-            shelter.generateShelterReport();
+        int days = 7;
+        long seed = 316;
+        for(int i = 0; i < args.length; i++){
+            switch(args[i]){
+                case "--days":
+                    days = Integer.parseInt(args[++i]);
+                    break; 
+                    case "--seed":
+                        seed = Long.parseLong(args[++i]);
+                        break;
+                        default:
+                            break;
+            }
         }
-        for(String arg : args){
-            System.out.println(arg);
-        }
+        Simulation simulation = new Simulation(seed);
+        simulation.run(days);
+
     }
     private static ShelterFacade buildShelter(){
         AnimalManagement animalManagement = new AnimalManagement();
