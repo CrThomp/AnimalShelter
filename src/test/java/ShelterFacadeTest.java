@@ -46,4 +46,25 @@ public class ShelterFacadeTest {
         assertEquals(Animal.AnimalStatus.AVAILABLE, animal.getAnimalStatus());
     }
 
+    @Test
+    void adoptionThroughFacadeNotifiesObservers(){
+        Animal animal = new Animal(1, "Dog", 3, "Healthy",
+                Animal.AnimalStatus.AVAILABLE, "Fido");
+        Adopter adopter = new Adopter("1", "John",
+                "Dog", 1, 5);
+        TestObserver staffNotification = new TestObserver();
+        animal.addObserver(staffNotification);
+        AnimalManagement animalManagement = new AnimalManagement();
+        StaffManagement staffManagement = new StaffManagement();
+        AdoptionMatch adoptionMatch = new AdoptionMatch();
+        CareScheduling careScheduling = new CareScheduling();
+        MedicalScheduling medicalScheduling = new MedicalScheduling();
+        ShelterFacade shelter = new ShelterFacade(animalManagement, staffManagement, adoptionMatch,
+                careScheduling, medicalScheduling);
+        animalManagement.addAnimal(animal);
+        shelter.adoptAnimal(adopter, animal);
+        assertEquals(Animal.AnimalStatus.ADOPTED, animal.getAnimalStatus());
+        assertTrue(staffNotification.wasNotified());
+    }
+
 }
