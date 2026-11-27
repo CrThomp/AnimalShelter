@@ -12,7 +12,7 @@ public class Main {
             switch(args[i]){
                 case "--days":
                     days = Integer.parseInt(args[++i]);
-                    break; 
+                    break;
                     case "--seed":
                         seed = Long.parseLong(args[++i]);
                         break;

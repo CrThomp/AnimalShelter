@@ -53,9 +53,50 @@ public class Simulation {
                     filter(a -> a.getAnimalStatus() == Animal.AnimalStatus.AVAILABLE)
                     .findFirst().orElse(null);
             if(newAdopt != null){
-                Adopter adopter = new Adopter(count + 1,
+                Adopter adopter = new Adopter(count + "1",
                         "Stacey", "Dog", 1, 5);
             }
         }
+    }
+
+    private void printSummary() {
+        System.out.println("\n Simulation Summary");
+        int available = 0;
+        int intake = 0;
+        int pending = 0;
+        int adopted = 0;
+
+        for (Animal animal : animalManagement.getAnimals()) {
+            switch (animal.getAnimalStatus()) {
+                case INTAKE:
+                    intake++;
+                    break;
+                case AVAILABLE:
+                    available++;
+                    break;
+                case ADOPTED:
+                    adopted++;
+                    break;
+                case PENDING:
+                    pending++;
+                    break;
+                default:
+                    break;
+
+            }
+        }
+        System.out.println("Available animals: " + available);
+        System.out.println("Intake animals: " + intake);
+        System.out.println("Pending animals: " + pending);
+        System.out.println("Adopted animals: " + adopted);
+        System.out.println("Total Animals: " + animalManagement.getAnimals().size());
+        System.out.println("\nSimulation Animals:");
+        for (Animal animal : animalManagement.getAnimals()) {
+            System.out.println(animal.getId() + " | " +
+                    animal.getName() + " | " + animal.getSpecies() + " | " +
+                    "Status: " + animal.getAnimalStatus() + " | Health: "
+                    + animal.getHealthStatus());
+        }
+        System.out.println("End of summary");
     }
 }
