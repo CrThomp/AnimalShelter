@@ -165,7 +165,7 @@ The alternative would be allowing main and simulation to interact directly with 
 
 
 **Final Class Diagram**
-![Class Diagram](https://github.com/CrThomp/AnimalShelter/blob/DelA/Final_Diagram_Shelter_Project.png?raw=true)
+![Class Diagram](https://github.com/CrThomp/AnimalShelter/blob/DelB/Final%20Diagram%20Shelter%20Project.png?raw=true)
 
 
 ** Deliverable A Changes **
