@@ -120,3 +120,64 @@ Class Diagram:
 
 
 
+**Final Design Report:**
+
+
+**Selected Requirements and Traceability **
+
+| Requirement | Implementation Class | Pattern | Tests | Simulation Evidence |
+|--------|------------|---------|--------|------|
+| R1.1 | Animal, Animal Management, Simulation | Facade coordinates animal management through ShelterFacade | AnimalTest, SimulationTest | Simulation initializes five animals during startup|
+| R1.3 | Animal, ShelterFacade, AnimalManagement | Observer is notified when animal status changes and Facade manages the update | AnimalTest, ObserverPatternTest | Status changes are displayed in the cycle output and the shelter summary |
+| R2.1 | Staff, StaffManagement | Facade provides access to staff operations | StaffTest | Veterinarian and Caregiver participate during the simulation | 
+| R2.2| Staff, StaffManagement | Facade gives assignment requests and checks capacities | StaffManagementTest | Task assignments occur during daily shelter processing |
+| R3.1 | Adopter, AdoptionMatch | Facade delegates matches to AdoptionMatch | AdoptionMatchTest | Adopters are matched using species and age preferences | 
+| R3.2 | ShelterFacade, AdoptionMatch, Animal | Facade performs adoption processes and observer reacts to the adoption events | ShelterFacadeTest | Adoption Events and status updates appear during simulation | 
+| R4.1 | CareScheduling, AnimalShelterFacade | Facade coordinates care operations | CareSchedulingTest | Feeding and care events will occur during daily cycles |
+
+**Design Pattern Roles**
+
+| Design Pattern | Implementation Class | 
+|------|------------|
+| Observer | Animal |
+| Observer | AnimalObserver |
+| Observer | StaffNotification |
+| Observer | AdoptionStatistics |
+| Observer | MedicalScheduling |
+| Facade | ShelterFacade |
+| Facade | AnimalManagement |
+| Facade | StaffManagement |
+| Facade | AdoptionMatch | 
+| Facade | CareScheduling |
+| Facade | MedicalScheduling |
+| Facade | Simulation |
+
+**Pattern Selection and Reasoning**
+
+**Observer Pattern**
+The Observer pattern was selected because multiple parts of the implemented shelter system needed to react when an animal's status changes. When an animal is adopted, staff notification, adoption statistics and medical scheduling all require updates. The Observer design pattern allows these notifications to remain loosely connected while still receiving updates when the triggering event happens, which in this case is a change in the animal's status. 
+The alternative before implementing the Observer pattern would be creating direct method calls from Animal to every dependent class (without a controlling observer interface).
+The direct calls would create connections between the Animal class and would require it to know every subsystem that might need updates, or any future implemented subsystems. The Observer pattern allows additional listeners to be introduced with very minimal code changes. 
+
+**Facade Pattern**
+The Facade pattern was selected to provide a more simplified interface for the needed shelter operations. Rather than require code to directly coordinate the management subsystems, a single ShelterFacade manages all interactions with these systems. 
+The alternative would be allowing main and simulation to interact directly with every subsystem. The tradeoff of having direct subsystem access is an increase in complexity and making future modifications more difficult. The facade centralizes coordination logic and reduces dependencies. 
+
+
+**Final Class Diagram**
+![Class Diagram](https://github.com/CrThomp/AnimalShelter/blob/DelA/Final_Diagram_Shelter_Project.png?raw=true)
+
+
+** Deliverable A Changes **
+There were many changes made once implementation began. After deliverable A I sought the need for a simulation class to satisfy the cycle execution requirements. I also expanded on the ShelterFacade responsibilities to support the simulation events. I added additional deterministic simulation behavior using seeded random values. Testing was implemented to ensure the Facade and Observer patterns were working as expected and a simulation summary output was added to create a shelter report when called. 
+These changes were needed to meet the requirements of the shelter program as well as support the necessary transition from the design process of Deliverable A and the functioning simulation for Deliverable B.
+
+- the most difficult integration problem and what you would improve next
+
+**Most Difficult Integration Problem**
+The most difficult problem was maintaining the design Facade and Observer patterns while adding new features to support the adoption process. 
+Initially, a lot of my logic was written to be direct method calls which were effective in creating the shelter system, but not the implementation for this assignment. I needed to focus on reducing dependencies for the final design and implementing the listener classes and organizing the management subsystems for the Facade design pattern. Adding and integrating these changes improved the maintainability of the program and will make it easier to add more features to the program later. 
+The next processes for this shelter system I would implement would be providing full status updates for staff, and creating staff scheduling. Having opening staff and set roles instead of assigned roles would fit a real life situation best. 
+Adding more adoption criteria (perhaps adding the temperament of the animal) would also create a more likely used software. A lot of people care to have dogs that fit their lifestyle, which goes beyond species and age. 
+Having medical treatment fully implemented as well as connecting a medical record to an animal will be more realistic when compared to management software for most animal shelters, this too should be implemented. 
+Creating a Graphical User Interface (maybe an expanse of the memoranda shell) would also provide a more user-friendly environment as opposed to the console outputs provided currently. 
