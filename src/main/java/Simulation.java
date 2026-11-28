@@ -60,7 +60,7 @@ public class Simulation {
     }
 
     private void printSummary() {
-        System.out.println("\n Simulation Summary");
+        System.out.println("\nSimulation Summary");
         int available = 0;
         int intake = 0;
         int pending = 0;

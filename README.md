@@ -172,8 +172,6 @@ The alternative would be allowing main and simulation to interact directly with 
 There were many changes made once implementation began. After deliverable A I sought the need for a simulation class to satisfy the cycle execution requirements. I also expanded on the ShelterFacade responsibilities to support the simulation events. I added additional deterministic simulation behavior using seeded random values. Testing was implemented to ensure the Facade and Observer patterns were working as expected and a simulation summary output was added to create a shelter report when called. 
 These changes were needed to meet the requirements of the shelter program as well as support the necessary transition from the design process of Deliverable A and the functioning simulation for Deliverable B.
 
-- the most difficult integration problem and what you would improve next
-
 **Most Difficult Integration Problem**
 The most difficult problem was maintaining the design Facade and Observer patterns while adding new features to support the adoption process. 
 Initially, a lot of my logic was written to be direct method calls which were effective in creating the shelter system, but not the implementation for this assignment. I needed to focus on reducing dependencies for the final design and implementing the listener classes and organizing the management subsystems for the Facade design pattern. Adding and integrating these changes improved the maintainability of the program and will make it easier to add more features to the program later. 
